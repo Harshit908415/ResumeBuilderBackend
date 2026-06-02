@@ -77,9 +77,6 @@ export const getPublicResumeById = async (req, res) => {
 // controller for updating a resume
 // PUT: /api/resumes/update
 export const updateResume = async (req, res) => {
-    console.log("req.body =", req.body);
-    console.log("resumeId =", req.body.resumeId);
-    console.log("resumeData._id =", req.body.resumeData?._id);
     try {
         const userId = req.userId;
         const { resumeId, resumeData, removeBackground } = req.body
@@ -119,11 +116,7 @@ export const updateResume = async (req, res) => {
                 is_current: exp.is_current === true || exp.is_current === "true"
             }))
         }
-        console.log({
-            userId,
-            resumeId,
-            resumeDataCopy
-        });
+
         const resume = await Resume.findOneAndUpdate(
             { userId, _id: resumeId },
             { $set: resumeDataCopy },
